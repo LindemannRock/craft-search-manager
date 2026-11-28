@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.57.0](https://github.com/LindemannRock/craft-search-manager/compare/v5.56.1...v5.57.0) (2026-11-28)
+
+
+### Fixed
+
+* **deps:** align Craft and shared package requirements ([53ed651](https://github.com/LindemannRock/craft-search-manager/commit/53ed65127697c0c954737e231ae9d0d2e7f0cc8e))
+
 ## [5.56.1](https://github.com/LindemannRock/craft-search-manager/compare/v5.56.0...v5.56.1) - 2026-10-21
 
 
