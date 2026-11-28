@@ -48,6 +48,7 @@ exit 91
 
     const environment = {
         ...process.env,
+        BASH_ENV: '',
         PATH: `${binRoot}:/usr/bin:/bin`,
         SEARCH_MANAGER_HOOK_TEST_LOG: logPath,
     };
