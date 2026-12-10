@@ -9,6 +9,7 @@
 namespace lindemannrock\searchmanager\jobs;
 
 use Craft;
+use craft\helpers\Queue;
 use craft\queue\BaseJob;
 use lindemannrock\base\traits\QueueTtrTrait;
 use lindemannrock\logginglibrary\traits\LoggingTrait;
@@ -183,7 +184,18 @@ class BatchSyncJob extends BaseJob implements RetryableJobInterface
             }
 
             $index = $indicesByHandle[$indexHandle];
-            $index->refreshDocumentCount();
+            try {
+                if ($index->refreshDocumentCount()) {
+                    continue;
+                }
+            } catch (\Throwable $e) {
+                $this->logWarning('Document count refresh failed after sync', [
+                    'indexHandle' => $indexHandle,
+                    'error' => $e->getMessage(),
+                ]);
+            }
+
+            Queue::push(new RefreshIndexCountJob(['indexHandle' => $indexHandle]), delay: max(1, SearchManager::$plugin->getSettings()->batchFlushInterval));
         }
     }
 }

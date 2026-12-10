@@ -346,10 +346,9 @@ The Indices page compares different units:
 
 Automatic save/delete syncs do not probe the backend once per element. Instead, the completed batch refreshes the authoritative backend document count once per affected index. Until that batch finishes, the stored count can briefly lag even though individual writes have already succeeded.
 
-**If a count stays stale after the batch drains:**
+If the backend write succeeds but the count refresh fails, Search Manager queues a separate job to read the count again. Your search results can already reflect the change while **Indexed** and **Last Indexed** still show their previous values.
 
-- Rebuild the index: `php craft search-manager/index/rebuild --handle=entries-en`
-- Use **Sync Count from Backend** on the index detail page when the configured backend supports it
+If the records are correct and the count stays stale after the queue drains, open the index and choose **Sync Count from Backend**. This updates the stored count without rebuilding the index. If it fails, check the Search Manager log for the backend error.
 
 Do not compare a split index's raw **Documents** value directly with **Craft**. Use **Indexed** for the parent-element comparison.
 

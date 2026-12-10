@@ -16,6 +16,7 @@ use craft\elements\Entry;
 use craft\helpers\Db;
 use craft\helpers\StringHelper;
 use lindemannrock\searchmanager\jobs\BatchSyncJob;
+use lindemannrock\searchmanager\jobs\RefreshIndexCountJob;
 use lindemannrock\searchmanager\models\SearchIndex;
 use lindemannrock\searchmanager\SearchManager;
 use lindemannrock\searchmanager\services\sync\PendingSyncRepository;
@@ -74,11 +75,54 @@ final class SyncBufferHappyPathTest extends TestCase
                     SearchManager::$plugin->backend->documentExists($index->handle, (int)$element->id, (int)$element->siteId),
                     'The production MySQL backend should persist and read back the owned document after BatchSyncJob runs.',
                 );
+                self::assertSame(1, SearchIndex::findByHandle($index->handle)?->documentCount);
+
+                $this->repository->upsertRows([[
+                    'indexHandle' => $index->handle,
+                    'elementType' => Entry::class,
+                    'elementId' => (int)$element->id,
+                    'siteId' => (int)$element->siteId,
+                    'op' => PendingSyncRepository::OP_DELETE,
+                ]]);
+                (new BatchSyncJob())->execute(Craft::$app->queue);
+                self::assertSame(0, SearchIndex::findByHandle($index->handle)->documentCount);
             });
         } finally {
             SearchManager::$plugin->dependencies->clearIndexCatalogue();
             SearchIndex::clearCache();
         }
+    }
+
+    public function testFailedCountRefreshQueuesOnlyACountRead(): void
+    {
+        [$source, $element] = $this->findWorkingIndexAndElement();
+        $index = $this->createIsolatedDatabaseIndex($source, (int)$element->siteId);
+        $stub = $this->installStubBackend();
+        $stub->failDocumentCount = true;
+        $this->repository->upsertRows([[
+            'indexHandle' => $index->handle,
+            'elementType' => Entry::class,
+            'elementId' => (int)$element->id,
+            'siteId' => (int)$element->siteId,
+            'op' => PendingSyncRepository::OP_UPSERT,
+        ]]);
+
+        $queue = Craft::$app->queue;
+        (new BatchSyncJob())->execute($queue);
+        self::assertNull($this->fetchPendingRow($index->handle, (int)$element->id, (int)$element->siteId));
+        self::assertSame(0, SearchIndex::findByHandle($index->handle)?->documentCount);
+        $jobs = (new Query())->select('job')->from($this->queueTable())
+            ->where(['like', 'job', 'RefreshIndexCountJob'])->column();
+        self::assertCount(1, $jobs);
+        $retry = $queue->serializer->unserialize($jobs[0]);
+        self::assertInstanceOf(RefreshIndexCountJob::class, $retry);
+        self::assertSame($index->handle, $retry->indexHandle);
+
+        $stub->failDocumentCount = false;
+        $stub->calls = [];
+        $retry->execute($queue);
+        self::assertSame(['getDocumentCount'], array_column($stub->calls, 'method'));
+        self::assertSame(1, SearchIndex::findByHandle($index->handle)->documentCount);
     }
 
     public function testRapidQueueForElementCallsCollapseToOneRow(): void

@@ -132,7 +132,6 @@ final class IndexHealthPresentationTest extends TestCase
 
         self::assertStringContainsString("\$settingsUpdate['attributeForDistinct'] = 'elementId'", $algolia);
         self::assertStringContainsString("\$params['distinct'] = 1", $algolia);
-        self::assertStringContainsString("'exhaustiveNbHits' => true", $algolia);
 
         self::assertStringContainsString("\$searchParams['distinct'] = 'elementId'", $meilisearch);
         self::assertStringContainsString("'hitsPerPage' => 0", $meilisearch);

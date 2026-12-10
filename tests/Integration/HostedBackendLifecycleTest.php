@@ -394,6 +394,28 @@ final class HostedBackendLifecycleTest extends TestCase
         self::assertTrue($algolia->clearIndex(self::INDEX_HANDLE));
     }
 
+    public function testAlgoliaCountsUseOnlySearchParametersAndRejectApproximateTotals(): void
+    {
+        $backend = new AlgoliaBackend();
+        $client = $this->createMock(SearchClient::class);
+        $responses = [
+            ['nbHits' => 0, 'exhaustive' => ['nbHits' => true]],
+            ['nbHits' => 12, 'exhaustive' => ['nbHits' => false]],
+            ['nbHits' => 9, 'exhaustiveNbHits' => false],
+        ];
+        $client->expects(self::exactly(3))->method('searchSingleIndex')
+            ->willReturnCallback(function(string $name, array $params) use (&$responses): array {
+                self::assertSame($this->fullIndexName(), $name);
+                self::assertArrayNotHasKey('exhaustiveNbHits', $params);
+                return array_shift($responses);
+            });
+        $this->setPrivateProperty($backend, AlgoliaBackend::class, '_searchClient', $client);
+
+        self::assertSame(0, $backend->getDocumentCount(self::INDEX_HANDLE));
+        self::assertNull($backend->getDistinctParentCount(self::INDEX_HANDLE, 1));
+        self::assertNull($backend->getDocumentCount(self::INDEX_HANDLE));
+    }
+
     public function testOrdinarySearchAndCountNeverUseAdminSettingsLifecycle(): void
     {
         $algolia = new AlgoliaBackend();

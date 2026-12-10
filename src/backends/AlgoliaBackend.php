@@ -960,7 +960,6 @@ class AlgoliaBackend extends BaseBackend implements AutocompleteBackendInterface
                 'hitsPerPage' => 0,
                 'analytics' => false,
                 'clickAnalytics' => false,
-                'exhaustiveNbHits' => true,
             ];
             $siteFilter = self::siteIdFilter($siteId);
             if ($siteFilter !== null) {
@@ -971,7 +970,7 @@ class AlgoliaBackend extends BaseBackend implements AutocompleteBackendInterface
             }
 
             $result = $this->getSearchClient()->searchSingleIndex($fullIndexName, $params);
-            if (($result['exhaustiveNbHits'] ?? true) !== true) {
+            if (($result['exhaustive']['nbHits'] ?? $result['exhaustiveNbHits'] ?? true) !== true) {
                 return null;
             }
 
