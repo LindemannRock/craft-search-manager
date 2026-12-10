@@ -263,6 +263,7 @@ return [
     'This index is defined in config and cannot be deleted.' => 'This index is defined in config and cannot be deleted.',
     'This index is defined in config and cannot be edited.' => 'This index is defined in config and cannot be edited.',
     'Failed to queue index rebuild' => 'Failed to queue index rebuild',
+    'Interrupted index rebuild requires manual retry.' => 'Interrupted index rebuild requires manual retry.',
     'Failed to update index stats' => 'Failed to update index stats',
     'All indices rebuild has been queued.' => 'All indices rebuild has been queued.',
     'This index no longer exists.' => 'This index no longer exists.',

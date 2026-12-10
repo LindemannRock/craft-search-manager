@@ -263,6 +263,7 @@ return [
     'This index is defined in config and cannot be deleted.' => 'Deze index is gedefinieerd in de configuratie en kan niet worden verwijderd.',
     'This index is defined in config and cannot be edited.' => 'Deze index is gedefinieerd in de configuratie en kan niet worden bewerkt.',
     'Failed to queue index rebuild' => 'Herindexering van index kon niet in wachtrij worden geplaatst',
+    'Interrupted index rebuild requires manual retry.' => 'De onderbroken herindexering moet handmatig opnieuw worden gestart.',
     'Failed to update index stats' => 'Bijwerken van indexstatistieken mislukt',
     'All indices rebuild has been queued.' => 'Herindexering van alle indexen is in de wachtrij geplaatst.',
     'This index no longer exists.' => 'Deze index bestaat niet meer.',

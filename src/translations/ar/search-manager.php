@@ -263,6 +263,7 @@ return [
     'This index is defined in config and cannot be deleted.' => 'تم تعريف هذا الفهرس في التكوين ولا يمكن حذفه.',
     'This index is defined in config and cannot be edited.' => 'تم تعريف هذا الفهرس في التكوين ولا يمكن تحريره.',
     'Failed to queue index rebuild' => 'فشل في وضع إعادة بناء الفهرس في قائمة الانتظار',
+    'Interrupted index rebuild requires manual retry.' => 'يجب إعادة محاولة بناء الفهرس يدويًا بعد انقطاع العملية.',
     'Failed to update index stats' => 'فشل في تحديث إحصائيات الفهرس',
     'All indices rebuild has been queued.' => 'تم وضع إعادة بناء جميع الفهارس في قائمة الانتظار.',
     'This index no longer exists.' => 'لم يعد هذا الفهرس موجودًا.',

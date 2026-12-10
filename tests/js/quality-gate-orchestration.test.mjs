@@ -152,8 +152,8 @@ test('aggregate declares every approved constituent exactly once', () => {
 test('Composer declares the release dependency and directly invoked PHPStan floors', () => {
     const composer = JSON.parse(readFileSync(path.join(pluginRoot, 'composer.json'), 'utf8'));
     assert.equal(composer.require['craftcms/cms'], '^5.12.3');
-    assert.equal(composer.require['lindemannrock/craft-plugin-base'], '^5.40');
-    assert.equal(composer.require['lindemannrock/craft-logging-library'], '^5.21');
+    assert.equal(composer.require['lindemannrock/craft-plugin-base'], '^5.41.0');
+    assert.equal(composer.require['lindemannrock/craft-logging-library'], '^5.21.1');
     assert.equal(composer['require-dev']['craftcms/phpstan'], 'dev-main');
     assert.equal(composer['require-dev']['phpstan/phpstan'], '^1.12.33');
 });

@@ -4,6 +4,12 @@ When search isn't behaving the way you expect — no results, the wrong results,
 
 Before changing templates or client code, reproduce the same index and query in [Testing tools](testing-tools.md). **Search Manager → Settings → Test** shows the backend, cache state, snippets, promotions, query rules, and debug metadata, which helps separate indexing problems from frontend integration problems.
 
+## An interrupted index rebuild requires manual retry
+
+If a worker stops before acknowledging a rebuild, Craft can reserve the same queue job again. Search Manager marks that job as failed before it can clear the index a second time. The first worker may have finished writing the documents or stopped partway through.
+
+Check the affected index in **Search Manager → Indices** and run a representative search. To rebuild from the beginning, open the failed job in Craft’s **Queue Manager** and choose **Retry**. For a Rebuild All job, retrying starts the full job again.
+
 ## Clear Storage is missing from Utilities
 
 The storage-clearing controls appear only when a local storage type is reachable and either a configured backend uses it or it contains data to clear. With only remote backends and no eligible leftover local data, the subsection is hidden; **Rebuild All Indices** remains visible.

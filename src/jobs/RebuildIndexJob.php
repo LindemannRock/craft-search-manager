@@ -11,6 +11,7 @@ namespace lindemannrock\searchmanager\jobs;
 use Craft;
 use craft\elements\db\ElementQuery;
 use craft\queue\BaseJob;
+use lindemannrock\base\queue\ReservationAwareJobInterface;
 use lindemannrock\base\traits\QueueTtrTrait;
 use lindemannrock\logginglibrary\traits\LoggingTrait;
 use lindemannrock\searchmanager\helpers\SearchElementAvailabilityHelper;
@@ -28,7 +29,7 @@ use yii\queue\RetryableJobInterface;
  *
  * @since 5.0.0
  */
-class RebuildIndexJob extends BaseJob implements RetryableJobInterface
+class RebuildIndexJob extends BaseJob implements RetryableJobInterface, ReservationAwareJobInterface
 {
     use QueueTtrTrait;
     use LoggingTrait;
@@ -64,6 +65,14 @@ class RebuildIndexJob extends BaseJob implements RetryableJobInterface
      * @since 5.54.0
      */
     public bool $releaseAffectedSchedule = false;
+
+    /** @inheritdoc */
+    public function beforeExecuteAttempt(int $attempt): void
+    {
+        if ($attempt > 1) {
+            throw new \RuntimeException(Craft::t('search-manager', 'Interrupted index rebuild requires manual retry.'));
+        }
+    }
 
     /**
      * @inheritdoc

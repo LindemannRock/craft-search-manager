@@ -225,6 +225,7 @@ final class SearchRecurringQueueSchedulerTest extends TestCase
 
     public function testBoundedQueueUsesMultipleAbsoluteHandoffsWithoutEarlyConsumerDispatch(): void
     {
+        $this->allowIndependentHandoffTransaction();
         $queue = $this->installQueue(new RecordingSearchSqsQueue());
         $this->pauseAt(self::START_TIMESTAMP);
         SearchManager::$plugin->getSettings()->statusSyncInterval = 60;
@@ -258,6 +259,7 @@ final class SearchRecurringQueueSchedulerTest extends TestCase
 
     public function testLateHandoffQueuesTheFinalConsumerImmediately(): void
     {
+        $this->allowIndependentHandoffTransaction();
         $queue = $this->installQueue(new RecordingSearchSqsQueue());
         $this->pauseAt(self::START_TIMESTAMP);
         SearchManager::$plugin->getSettings()->statusSyncInterval = 16;
@@ -576,6 +578,15 @@ final class SearchRecurringQueueSchedulerTest extends TestCase
             'reschedule' => true,
             'recurringOwner' => SearchRecurringQueueScheduler::ANALYTICS_OWNER,
         ]);
+    }
+
+    private function allowIndependentHandoffTransaction(): void
+    {
+        // These handoffs write only to the connection-private queue table.
+        // Base must commit the child row before it can notify the SQS proxy.
+        $transaction = Craft::$app->getDb()->getTransaction();
+        self::assertNotNull($transaction);
+        $transaction->rollBack();
     }
 
     private function installQueue(BaseQueue $proxy): Queue

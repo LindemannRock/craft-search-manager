@@ -263,6 +263,7 @@ return [
     'This index is defined in config and cannot be deleted.' => 'このインデックスは設定で定義されており、削除できません。',
     'This index is defined in config and cannot be edited.' => 'このインデックスは設定で定義されており、編集できません。',
     'Failed to queue index rebuild' => 'インデックスの再構築のキューに失敗しました',
+    'Interrupted index rebuild requires manual retry.' => '中断されたインデックスの再構築は手動で再試行してください。',
     'Failed to update index stats' => 'インデックス統計の更新に失敗しました',
     'All indices rebuild has been queued.' => 'すべてのインデックスの再構築がキューに追加されました。',
     'This index no longer exists.' => 'このインデックスは存在しません。',

@@ -263,6 +263,7 @@ return [
     'This index is defined in config and cannot be deleted.' => 'Dieser Index ist in der Konfiguration definiert und kann nicht gelöscht werden.',
     'This index is defined in config and cannot be edited.' => 'Dieser Index ist in der Konfiguration definiert und kann nicht bearbeitet werden.',
     'Failed to queue index rebuild' => 'Index-Neuaufbau konnte nicht in die Warteschlange gestellt werden',
+    'Interrupted index rebuild requires manual retry.' => 'Der unterbrochene Index-Neuaufbau muss manuell wiederholt werden.',
     'Failed to update index stats' => 'Index-Statistiken konnten nicht aktualisiert werden',
     'All indices rebuild has been queued.' => 'Neuaufbau aller Indizes wurde in die Warteschlange gestellt.',
     'This index no longer exists.' => 'Dieser Index ist nicht mehr vorhanden.',
