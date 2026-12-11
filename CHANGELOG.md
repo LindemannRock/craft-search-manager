@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.57.1](https://github.com/LindemannRock/craft-search-manager/compare/v5.57.0...v5.57.1) (2026-12-11)
+
+
+### Fixed
+
+* **deps:** require Craft 5.12.6, Base 5.41.1 and Logging Library 5.21.2 ([df5f959](https://github.com/LindemannRock/craft-search-manager/commit/df5f959ed900b82c6fa88163f880a12c2e285c4b))
+* **indexing:** require manual retry for interrupted rebuilds ([c2725f7](https://github.com/LindemannRock/craft-search-manager/commit/c2725f78bf2c72c6bda0459e516152674f4f45fe))
+* **sync:** correct Algolia counts and retry failed count reads ([88fd4c6](https://github.com/LindemannRock/craft-search-manager/commit/88fd4c67738a8ee7eb5e03262e14f44a15688051))
+
 ## [5.57.0](https://github.com/LindemannRock/craft-search-manager/compare/v5.56.1...v5.57.0) - 2026-11-28
 
 
