@@ -1,6 +1,6 @@
 # Changelog
 
-## [5.57.1](https://github.com/LindemannRock/craft-search-manager/compare/v5.57.0...v5.57.1) (2026-12-11)
+## [5.57.1](https://github.com/LindemannRock/craft-search-manager/compare/v5.57.0...v5.57.1) - 2026-12-11
 
 
 ### Fixed
