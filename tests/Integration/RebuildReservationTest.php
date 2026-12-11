@@ -20,7 +20,7 @@ use lindemannrock\searchmanager\tests\TestCase;
 use yii\queue\ExecEvent;
 
 /**
- * @since 5.58.0
+ * @since 5.57.1
  */
 final class RebuildReservationTest extends TestCase
 {
@@ -100,7 +100,7 @@ final class RebuildReservationTest extends TestCase
 }
 
 /**
- * @since 5.58.0
+ * @since 5.57.1
  */
 final class RebuildRecordingBackend extends BackendService
 {

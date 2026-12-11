@@ -30,7 +30,7 @@ final class StubBackend extends BackendService
 
     public bool $failBatchIndex = false;
     public bool $failBatchDelete = false;
-    /** @since 5.58.0 */
+    /** @since 5.57.1 */
     public bool $failDocumentCount = false;
     public bool $failIndex = false;
     public bool $failDelete = false;

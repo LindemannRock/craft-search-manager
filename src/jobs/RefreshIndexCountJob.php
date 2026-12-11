@@ -17,7 +17,7 @@ use yii\queue\RetryableJobInterface;
 /**
  * Recover stored counts independently of completed document writes.
  *
- * @since 5.58.0
+ * @since 5.57.1
  */
 class RefreshIndexCountJob extends BaseJob implements RetryableJobInterface
 {
