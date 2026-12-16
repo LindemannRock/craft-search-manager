@@ -378,7 +378,7 @@ final class ProviderAvailabilityLifecycleTest extends TestCase
             'The element type "{class}" belongs to the disabled plugin "{plugin}". Enable the plugin before rebuilding this index.',
             'The transformer "{class}" belongs to the disabled plugin "{plugin}". Enable the plugin before rebuilding this index.',
         ];
-        $files = glob(dirname(__DIR__, 2) . '/src/translations/*/search-manager.php') ?: [];
+        $files = $this->translationCatalogues();
 
         self::assertCount(12, $files);
         foreach ($files as $file) {

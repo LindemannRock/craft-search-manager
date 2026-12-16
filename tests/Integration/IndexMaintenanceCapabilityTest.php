@@ -475,7 +475,7 @@ final class IndexMaintenanceCapabilityTest extends TestCase
             'This action is not available for the current index configuration.',
             'Eligible indices were queued. Some indices were skipped because they are disabled or structurally invalid.',
         ];
-        $files = glob(dirname(__DIR__, 2) . '/src/translations/*/search-manager.php') ?: [];
+        $files = $this->translationCatalogues();
         self::assertCount(12, $files);
         foreach ($files as $file) {
             $translations = require $file;

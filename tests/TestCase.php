@@ -965,4 +965,17 @@ abstract class TestCase extends IntegrationTestCase
             'siteId' => $siteId,
         ]);
     }
+
+    /** @return list<string> */
+    protected function translationCatalogues(): array
+    {
+        $root = dirname(__DIR__) . '/src/translations';
+        $languages = ['ar', 'da', 'de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'no', 'pt', 'sv'];
+        $files = array_map(static fn(string $id): string => "$root/$id/search-manager.php", $languages);
+        $physical = [...$files, "$root/nb/search-manager.php"];
+        sort($physical);
+        self::assertSame($physical, glob("$root/*/*.php"));
+
+        return $files;
+    }
 }

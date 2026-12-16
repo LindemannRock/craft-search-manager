@@ -17,7 +17,9 @@ Search Manager's Control Panel ships translated into 12 languages — switch you
 | Japanese | `ja` |
 | Swedish | `sv` |
 | Danish | `da` |
-| Norwegian | `no` |
+| Norwegian Bokmål | `nb` (also `no`) |
+
+Choose **Norwegian Bokmål** in your Craft account. For custom wording in the control panel, use `translations/nb/search-manager.php`. Sites using `nb-NO` also fall back to `nb`. Existing `no` and `no-NO` sites keep their `no` overrides. Nynorsk (`nn`) is a separate language.
 
 ## Overriding translations
 

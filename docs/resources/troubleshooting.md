@@ -4,6 +4,10 @@ When search isn't behaving the way you expect — no results, the wrong results,
 
 Before changing templates or client code, reproduce the same index and query in [Testing tools](testing-tools.md). **Search Manager → Settings → Test** shows the backend, cache state, snippets, promotions, query rules, and debug metadata, which helps separate indexing problems from frontend integration problems.
 
+## Why are some labels still in English after I select Bokmål?
+
+Check that your account **Language** is Norwegian Bokmål. Changing the formatting locale alone leaves the interface language unchanged. If you use custom translations, check the [Bokmål override path](translations.md) for this plugin. Shared controls use `translations/nb/lindemannrock-base.php`.
+
 ## An interrupted index rebuild requires manual retry
 
 If a worker stops before acknowledging a rebuild, Craft can reserve the same queue job again. Search Manager marks that job as failed before it can clear the index a second time. The first worker may have finished writing the documents or stopped partway through.

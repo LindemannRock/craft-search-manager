@@ -195,7 +195,7 @@ final class ConfigIndexRecoveryPresentationTest extends TestCase
             'Resolve unavailable backend assignments and configuration index issues before rebuilding affected indices, and finish setup before tracking search analytics.',
         ];
 
-        foreach (glob(dirname(__DIR__, 2) . '/src/translations/*/search-manager.php') ?: [] as $file) {
+        foreach ($this->translationCatalogues() as $file) {
             $translations = require $file;
             self::assertIsArray($translations);
             $orderedKeys = array_keys($translations);
