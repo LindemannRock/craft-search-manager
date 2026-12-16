@@ -35,6 +35,16 @@ The files then resolve through Craft's normal template routes:
 
 If your project changes Craft's template routing or uses a route prefix, use the equivalent project URL.
 
+## Embed an example in a Twig layout
+
+To supply your own heading and styles, include one playground per page and pass `searchExampleEmbedded`. Give each example a distinct URL path so form submissions and suggestion links stay on the same example.
+
+```twig
+{% include 'search-manager-search-playground.twig' with { searchExampleEmbedded: true } only %}
+```
+
+Your layout supplies the document, styles and theme controls. The example renders the same search controls and results as the standalone page. Omit the variable to use the complete standalone document.
+
 ## Exclude the routes from page caches
 
 Exclude the routes your project maps to these templates from every full-page or static cache, including Servd, Blitz, CDNs, and reverse proxies. Caching query strings as unique pages is not sufficient: each query/configuration result is still frozen, and Search Manager's current cache hit/miss behavior cannot be tested reliably.

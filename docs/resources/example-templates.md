@@ -33,6 +33,16 @@ Craft's normal template routing then exposes these paths:
 
 Projects with custom route rules or a template-route prefix should use the equivalent project URLs.
 
+## Embed an example in a Twig layout
+
+To supply your own heading and styles, include one playground per page and pass `searchExampleEmbedded`. Give each example a distinct URL path so form submissions and suggestion links stay on the same example.
+
+```twig
+{% include 'search-manager-search-playground.twig' with { searchExampleEmbedded: true } only %}
+```
+
+Your layout supplies the document, styles and theme controls. The example renders the same search controls and results as the standalone page. Omit the variable to use the complete standalone document.
+
 ## Exclude the routes from full-page caches
 
 > [!IMPORTANT]

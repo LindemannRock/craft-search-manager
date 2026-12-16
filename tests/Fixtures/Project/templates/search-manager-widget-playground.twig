@@ -33,6 +33,8 @@
 {% set indexScopeLabel = widgetScope == '__all' ? 'all indices' : (widgetScope ?: 'no indices') %}
 {% set scopeLabel = indexScopeLabel ~ ' · ' ~ selectedSite.name %}
 
+{% set embedded = searchExampleEmbedded ?? false %}
+{% if not embedded %}
 <!doctype html>
 <html lang='{{ craft.app.language }}'>
 	<head>
@@ -553,6 +555,7 @@
 				</ul>
 			</section>
 
+{% endif %}
 			<div class='status'>
 				<span class='badge ok'>Search Manager enabled</span>
 				<span class='badge {{ defaultWidget ? 'ok' : 'warn' }}'>Default widget {{ defaultWidget ? defaultWidget.handle : 'fallback defaults' }}</span>
@@ -931,6 +934,7 @@
 				</div>
 			</section>
 
+{% if not embedded %}
 			<section class='reference' aria-labelledby='copyable-pattern'>
 				<h2 id='copyable-pattern'>Copyable Pattern</h2>
 				<p>
@@ -1012,3 +1016,4 @@
 		</script>
 	</body>
 </html>
+{% endif %}

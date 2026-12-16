@@ -255,6 +255,8 @@
 {% if isDatastarRequest %}
     {{ resultsMarkup|raw }}
 {% else %}
+{% set embedded = searchExampleEmbedded ?? false %}
+{% if not embedded %}
 <!doctype html>
 <html lang="{{ craft.app.language }}">
 <head>
@@ -895,7 +897,8 @@
     </style>
 </head>
 <body>
-    <main
+{% endif %}
+    <{{ embedded ? 'div' : 'main' }}
         {% if datastarEnabled %}
             data-signals="{{ {
                 sm: {
@@ -911,6 +914,7 @@
             }|json_encode }}"
         {% endif %}
     >
+        {% if not embedded %}
         <header class="page-header">
             <div class="header-copy">
                 <p class="eyebrow">Search Manager diagnostic template</p>
@@ -936,6 +940,7 @@
             </ul>
         </section>
 
+        {% endif %}
         <div class="status">
             <span class="badge ok">Search Manager enabled</span>
             <span class="badge {{ datastarEnabled ? 'ok' : (datastarInstalled ? 'warn' : '') }}">
@@ -958,7 +963,7 @@
             <div class="samples" aria-label="Sample queries">
                 <strong>Operators</strong>
                 {% for sample in sampleQueries %}
-                    <a class="sample" href="?q={{ sample.query|url_encode }}&smIndex={{ activeIndex|url_encode }}&siteId={{ selectedSite.id }}&limit={{ limit }}&snippetMode={{ snippetMode }}&snippetMaxLength={{ snippetMaxLength }}&snippetCleanMarkdown={{ snippetCleanMarkdown ? '1' : '0' }}&snippetIncludeCodeBlocks={{ snippetIncludeCodeBlocks ? '1' : '0' }}">
+                    <a class="sample" target="_self" href="?q={{ sample.query|url_encode }}&smIndex={{ activeIndex|url_encode }}&siteId={{ selectedSite.id }}&limit={{ limit }}&snippetMode={{ snippetMode }}&snippetMaxLength={{ snippetMaxLength }}&snippetCleanMarkdown={{ snippetCleanMarkdown ? '1' : '0' }}&snippetIncludeCodeBlocks={{ snippetIncludeCodeBlocks ? '1' : '0' }}">
                         <span class="sample-label">{{ sample.label }}</span>
                         <code>{{ sample.query }}</code>
                     </a>
@@ -971,7 +976,7 @@
                         <input
                             id="search-query"
                             type="search"
-                            name="q"
+                            name="q" aria-label="Search query"
                             value="{{ requestQuery }}"
                             placeholder="Try test, eco, eco bag, classic watches..."
                             autocomplete="off"
@@ -1107,7 +1112,8 @@
 
             {{ resultsMarkup|raw }}
         </div>
-    </main>
+    </{{ embedded ? 'div' : 'main' }}>
+    {% if not embedded %}
 
     <script>
         (function() {
@@ -1143,6 +1149,9 @@
             updateLabel();
         })();
 
+    </script>
+    {% endif %}
+    <script>
         (function() {
             var input = document.getElementById('search-query');
             if (!input) {
@@ -1313,6 +1322,8 @@
             }
         })();
     </script>
+{% if not embedded %}
 </body>
 </html>
+{% endif %}
 {% endif %}

@@ -185,7 +185,7 @@
             <div class="suggestions" aria-label="Autocomplete suggestions">
                 <strong>Suggestions</strong>
                 {% for suggestion in suggestions %}
-                    <a class="suggestion-chip" href="?q={{ suggestion|url_encode }}&smIndex={{ activeIndex|url_encode }}&siteId={{ selectedSite.id }}&limit={{ limit }}">{{ suggestion }}</a>
+                    <a class="suggestion-chip" target="_self" href="?q={{ suggestion|url_encode }}&smIndex={{ activeIndex|url_encode }}&siteId={{ selectedSite.id }}&limit={{ limit }}">{{ suggestion }}</a>
                 {% endfor %}
                 {% if suggestionMeta %}
                     <span>Autocomplete cache {{ suggestionMeta.cached ?? false ? 'hit' : 'miss' }}</span>
@@ -363,6 +363,8 @@
 {% if datastarEnabled and craft.app.request.headers.get('Datastar-Request') %}
     {{ resultsMarkup|raw }}
 {% else %}
+{% set embedded = searchExampleEmbedded ?? false %}
+{% if not embedded %}
 <!doctype html>
 <html lang="{{ craft.app.language }}">
 <head>
@@ -882,7 +884,8 @@
     </style>
 </head>
 <body>
-    <main
+{% endif %}
+    <{{ embedded ? 'div' : 'main' }}
         {% if datastarEnabled %}
             data-signals="{{ {
                 sm: {
@@ -894,6 +897,7 @@
                 }|json_encode }}"
         {% endif %}
     >
+        {% if not embedded %}
         <header class="page-header">
             <div class="header-copy">
                 <p class="eyebrow">Search Manager diagnostic template</p>
@@ -919,6 +923,7 @@
             </ul>
         </section>
 
+        {% endif %}
         <div class="status">
             <span class="badge ok">Search Manager enabled</span>
             <span class="badge {{ datastarEnabled ? 'ok' : (datastarInstalled ? 'warn' : '') }}">
@@ -950,7 +955,7 @@
             <form class="controls" method="get" action="">
                 <input
                     type="search"
-                    name="q"
+                    name="q" aria-label="Search query"
                     value="{{ query }}"
                     placeholder="Try eco, eco bag, classic watches, SKU fragments..."
                     autocomplete="off"
@@ -1008,7 +1013,8 @@
 
             {{ resultsMarkup|raw }}
         </div>
-    </main>
+    </{{ embedded ? 'div' : 'main' }}>
+    {% if not embedded %}
     <script>
         (function() {
             var button = document.querySelector('[data-theme-toggle]');
@@ -1045,4 +1051,5 @@
     </script>
 </body>
 </html>
+{% endif %}
 {% endif %}
