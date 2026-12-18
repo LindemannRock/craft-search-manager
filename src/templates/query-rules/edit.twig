@@ -322,6 +322,7 @@
 				elementType: 'craft\\elements\\Category',
 				selectionLabel: 'Select a category'|t('search-manager'),
 				limit: 1,
+				modalSettings: {context: 'modal'},
 				elements: (rule.actionValue.categoryId ?? null) ? [craft.categories.id(rule.actionValue.categoryId).status(null).one()] : [],
 				errors: rule.actionType == 'boost_category' ? rule.getErrors('actionValue') : [],
 				fieldAttributes: {'data-error-key': 'actionValue'},
@@ -358,6 +359,7 @@
 						elementType: targetTypeOption.elementType,
 						selectionLabel: 'Select an element'|t('search-manager'),
 						limit: 1,
+						modalSettings: {context: 'modal'},
 						elements: boostTargetElements[targetType] ?? [],
 						errors: rule.actionType == 'boost_element' and boostElementTargetType == targetType ? rule.getErrors('actionValue') : [],
 					}) }}
@@ -412,6 +414,7 @@
 						elementType: targetTypeOption.elementType,
 						selectionLabel: 'Select an element'|t('search-manager'),
 						limit: 1,
+						modalSettings: {context: 'modal'},
 						elements: redirectTargetElements[targetType] ?? [],
 						showSiteMenu: true,
 						errors: redirectType == targetType ? rule.getErrors('actionValue') : [],

@@ -212,6 +212,7 @@
 					elementType: targetTypeOption.elementType ?? null,
 					selectionLabel: 'Select an element'|t('search-manager'),
 					limit: 1,
+					modalSettings: {context: 'modal'},
 					elements: selectedTargetElements[targetType] ?? [],
 					required: selectedTargetType == targetType,
 					errors: selectedTargetType == targetType ? promotion.getErrors('elementId') : [],
