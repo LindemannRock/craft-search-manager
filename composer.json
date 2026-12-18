@@ -45,7 +45,7 @@
     },
     "require-dev": {
         "craftcms/ckeditor": "^5.0",
-        "craftcms/commerce": "^5.0",
+        "craftcms/commerce": "^5.7.11",
         "craftcms/ecs": "dev-main",
         "craftcms/phpstan": "dev-main",
         "phpstan/phpstan": "^1.12.33",
