@@ -16,45 +16,47 @@
 ] %}
 
 {% block actionButton %}
-    <div class="btngroup submit">
-        <button type="submit" class="btn submit">{{ "Save"|t('search-manager') }}</button>
-        <button type="button" class="btn submit menubtn"></button>
-        <div class="menu">
-            <ul role="listbox">
-                <li>
-                    <a class="formsubmit" role="option" tabindex="0" data-redirect="{{ cpUrl('search-manager/api-keys/edit/{id}')|hash }}">
-                        <span class="label">{{ 'Save and continue editing'|t('search-manager') }}</span>
-                        <span class="shortcut" id="save-shortcut"></span>
-                    </a>
-                </li>
-            </ul>
+    <div class="flex">
+        <div class="btngroup submit">
+            <button type="submit" class="btn submit">{{ "Save"|t('search-manager') }}</button>
+            <button type="button" class="btn submit menubtn"></button>
+            <div class="menu">
+                <ul role="listbox">
+                    <li>
+                        <a class="formsubmit" role="option" tabindex="0" data-redirect="{{ cpUrl('search-manager/api-keys/edit/{id}')|hash }}">
+                            <span class="label">{{ 'Save and continue editing'|t('search-manager') }}</span>
+                            <span class="shortcut" id="save-shortcut"></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
+        {% if not isNew and canRevoke %}
+            <button type="button"
+                    id="action-btn"
+                    class="btn menubtn action-btn hairline-dark m"
+                    title="{{ 'Actions'|t('search-manager') }}"
+                    aria-controls="action-menu"
+                    aria-label="{{ 'Actions'|t('search-manager') }}"
+                    data-disclosure-trigger="true"
+                    aria-expanded="false"></button>
+            <div id="action-menu" class="menu menu--disclosure">
+                <ul>
+                    <li>
+                        <button class="menu-item error formsubmit"
+                                data-destructive
+                                data-action="search-manager/api-keys/delete"
+                                data-params='{"keyId":{{ apiKey.id }}}'
+                                data-confirm="{{ 'Are you sure you want to revoke this API key? Any callers using it will immediately lose access.'|t('search-manager') }}"
+                                data-redirect="{{ 'search-manager/api-keys'|hash }}">
+                            <span class="icon">{{ svg('@app/icons/trash.svg') }}</span>
+                            <span class="menu-item-label">{{ 'Revoke'|t('search-manager') }}</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        {% endif %}
     </div>
-    {% if not isNew and canRevoke %}
-        <button type="button"
-                id="action-btn"
-                class="btn menubtn action-btn hairline-dark m"
-                title="{{ 'Actions'|t('search-manager') }}"
-                aria-controls="action-menu"
-                aria-label="{{ 'Actions'|t('search-manager') }}"
-                data-disclosure-trigger="true"
-                aria-expanded="false"></button>
-        <div id="action-menu" class="menu menu--disclosure">
-            <ul>
-                <li>
-                    <button class="menu-item error formsubmit"
-                            data-destructive
-                            data-action="search-manager/api-keys/delete"
-                            data-params='{"keyId":{{ apiKey.id }}}'
-                            data-confirm="{{ 'Are you sure you want to revoke this API key? Any callers using it will immediately lose access.'|t('search-manager') }}"
-                            data-redirect="{{ 'search-manager/api-keys'|hash }}">
-                        <span class="icon">{{ svg('@app/icons/trash.svg') }}</span>
-                        <span class="menu-item-label">{{ 'Revoke'|t('search-manager') }}</span>
-                    </button>
-                </li>
-            </ul>
-        </div>
-    {% endif %}
 {% endblock %}
 
 {# Banners rendered ABOVE the form container by the cp layout via `errorSummary`.

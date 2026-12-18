@@ -83,34 +83,36 @@
 {% endif %}
 
 {% block actionButton %}
-	<div class="btngroup submit">
-		<button type="submit" class="btn submit">{{ "Save"|t('search-manager') }}</button>
-		<button type="button" class="btn submit menubtn"></button>
-		<div class="menu">
-			<ul role="listbox">
-				<li>
-					<a class="formsubmit" role="option" tabindex="0" data-redirect="{{ cpUrl('search-manager/widgets/edit/{id}')|hash }}">
-						<span class="label">{{ 'Save and continue editing'|t('search-manager') }}</span>
-						<span class="shortcut" id="save-shortcut"></span>
-					</a>
-				</li>
-			</ul>
+	<div class="flex">
+		<div class="btngroup submit">
+			<button type="submit" class="btn submit">{{ "Save"|t('search-manager') }}</button>
+			<button type="button" class="btn submit menubtn"></button>
+			<div class="menu">
+				<ul role="listbox">
+					<li>
+						<a class="formsubmit" role="option" tabindex="0" data-redirect="{{ cpUrl('search-manager/widgets/edit/{id}')|hash }}">
+							<span class="label">{{ 'Save and continue editing'|t('search-manager') }}</span>
+							<span class="shortcut" id="save-shortcut"></span>
+						</a>
+					</li>
+				</ul>
+			</div>
 		</div>
+		{% set isDefault = defaultWidgetHandle == widgetConfig.handle %}
+		{% if not isNew and currentUser.can('searchManager:deleteWidgetConfigs') and not isDefault %}
+			<button type="button" id="action-btn" class="btn menubtn action-btn hairline-dark m" title="{{ 'Actions'|t('search-manager') }}" aria-controls="action-menu" aria-label="{{ 'Actions'|t('search-manager') }}" data-disclosure-trigger="true" aria-expanded="false"></button>
+			<div id="action-menu" class="menu menu--disclosure">
+				<ul>
+					<li>
+						<button class="menu-item error formsubmit" data-destructive data-action="search-manager/widgets/delete" data-params='{"configId":{{ widgetConfig.id }}}' data-confirm="{{ 'Are you sure you want to delete this widget config?'|t('search-manager') }}" data-redirect="{{ 'search-manager/widgets'|hash }}" data-headers='{"Accept":"application/json"}'>
+							<span class="icon">{{ svg('@app/icons/trash.svg') }}</span>
+							<span class="menu-item-label">{{ "Delete"|t('search-manager') }}</span>
+						</button>
+					</li>
+				</ul>
+			</div>
+		{% endif %}
 	</div>
-	{% set isDefault = defaultWidgetHandle == widgetConfig.handle %}
-	{% if not isNew and currentUser.can('searchManager:deleteWidgetConfigs') and not isDefault %}
-		<button type="button" id="action-btn" class="btn menubtn action-btn hairline-dark m" title="{{ 'Actions'|t('search-manager') }}" aria-controls="action-menu" aria-label="{{ 'Actions'|t('search-manager') }}" data-disclosure-trigger="true" aria-expanded="false"></button>
-		<div id="action-menu" class="menu menu--disclosure">
-			<ul>
-				<li>
-					<button class="menu-item error formsubmit" data-destructive data-action="search-manager/widgets/delete" data-params='{"configId":{{ widgetConfig.id }}}' data-confirm="{{ 'Are you sure you want to delete this widget config?'|t('search-manager') }}" data-redirect="{{ 'search-manager/widgets'|hash }}" data-headers='{"Accept":"application/json"}'>
-						<span class="icon">{{ svg('@app/icons/trash.svg') }}</span>
-						<span class="menu-item-label">{{ "Delete"|t('search-manager') }}</span>
-					</button>
-				</li>
-			</ul>
-		</div>
-	{% endif %}
 {% endblock %}
 
 {# Display validation errors summary before content #}

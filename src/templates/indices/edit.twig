@@ -22,33 +22,35 @@
 {% import "_includes/forms" as forms %}
 
 {% block actionButton %}
-	<div class="btngroup submit">
-		<button type="submit" class="btn submit">{{ "Save"|t('search-manager') }}</button>
-		<button type="button" class="btn submit menubtn"></button>
-		<div class="menu">
-			<ul role="listbox">
-				<li>
-					<a class="formsubmit" role="option" tabindex="0" data-redirect="{{ cpUrl('search-manager/indices/edit/{id}')|hash }}">
-						<span class="label">{{ 'Save and continue editing'|t('search-manager') }}</span>
-						<span class="shortcut" id="save-shortcut"></span>
-					</a>
-				</li>
-			</ul>
+	<div class="flex">
+		<div class="btngroup submit">
+			<button type="submit" class="btn submit">{{ "Save"|t('search-manager') }}</button>
+			<button type="button" class="btn submit menubtn"></button>
+			<div class="menu">
+				<ul role="listbox">
+					<li>
+						<a class="formsubmit" role="option" tabindex="0" data-redirect="{{ cpUrl('search-manager/indices/edit/{id}')|hash }}">
+							<span class="label">{{ 'Save and continue editing'|t('search-manager') }}</span>
+							<span class="shortcut" id="save-shortcut"></span>
+						</a>
+					</li>
+				</ul>
+			</div>
 		</div>
+		{% if not isNew and index.canEdit() and currentUser.can('searchManager:deleteIndices') %}
+			<button type="button" id="action-btn" class="btn menubtn action-btn hairline-dark m" title="{{ 'Actions'|t('search-manager') }}" aria-controls="action-menu" aria-label="{{ 'Actions'|t('search-manager') }}" data-disclosure-trigger="true" aria-expanded="false"></button>
+			<div id="action-menu" class="menu menu--disclosure">
+				<ul>
+					<li>
+						<button class="menu-item error{{ indexReference.actions.delete.allowed ? ' formsubmit' : ' disabled' }}"{% if indexReference.actions.delete.allowed %} data-destructive data-action="search-manager/indices/delete" data-params='{"indexId":{{ index.id }}}' data-confirm="{{ 'Are you sure you want to delete this index?'|t('search-manager') }}" data-redirect="{{ 'search-manager/indices'|hash }}" data-headers='{"Accept":"application/json"}'{% else %} disabled aria-disabled="true" title="{{ indexReference.actions.delete.reason }}"{% endif %}>
+							<span class="icon">{{ svg('@app/icons/trash.svg') }}</span>
+							<span class="menu-item-label">{{ "Delete"|t('search-manager') }}</span>
+						</button>
+					</li>
+				</ul>
+			</div>
+		{% endif %}
 	</div>
-	{% if not isNew and index.canEdit() and currentUser.can('searchManager:deleteIndices') %}
-		<button type="button" id="action-btn" class="btn menubtn action-btn hairline-dark m" title="{{ 'Actions'|t('search-manager') }}" aria-controls="action-menu" aria-label="{{ 'Actions'|t('search-manager') }}" data-disclosure-trigger="true" aria-expanded="false"></button>
-		<div id="action-menu" class="menu menu--disclosure">
-			<ul>
-				<li>
-					<button class="menu-item error{{ indexReference.actions.delete.allowed ? ' formsubmit' : ' disabled' }}"{% if indexReference.actions.delete.allowed %} data-destructive data-action="search-manager/indices/delete" data-params='{"indexId":{{ index.id }}}' data-confirm="{{ 'Are you sure you want to delete this index?'|t('search-manager') }}" data-redirect="{{ 'search-manager/indices'|hash }}" data-headers='{"Accept":"application/json"}'{% else %} disabled aria-disabled="true" title="{{ indexReference.actions.delete.reason }}"{% endif %}>
-						<span class="icon">{{ svg('@app/icons/trash.svg') }}</span>
-						<span class="menu-item-label">{{ "Delete"|t('search-manager') }}</span>
-					</button>
-				</li>
-			</ul>
-		</div>
-	{% endif %}
 {% endblock %}
 
 {# Display validation errors summary before content #}
