@@ -63,8 +63,8 @@ final class AnalyticsGeoFailureTest extends TestCase
 
         $messages = array_slice($logger->messages, $before);
         $warnings = array_filter($messages, static function(array $message): bool {
-            return ($message[1] ?? null) === Logger::LEVEL_WARNING
-                && ($message[2] ?? null) === SearchManager::$plugin->id
+            return $message[1] === Logger::LEVEL_WARNING
+                && $message[2] === SearchManager::$plugin->id
                 && str_contains((string)($message[0] ?? ''), 'Configured default analytics location was not found')
                 && str_contains((string)($message[0] ?? ''), '"configuredCountry":"ZZ"')
                 && str_contains((string)($message[0] ?? ''), '"configuredCity":"Missing City"');

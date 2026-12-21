@@ -86,8 +86,8 @@ final class ConfigIndexCriteriaHydrationTest extends TestCase
 
         $messages = array_slice($logger->messages, $before);
         $warnings = array_filter($messages, static function(array $message) use ($handle): bool {
-            return ($message[1] ?? null) === Logger::LEVEL_WARNING
-                && ($message[2] ?? null) === SearchManager::$plugin->id
+            return $message[1] === Logger::LEVEL_WARNING
+                && $message[2] === SearchManager::$plugin->id
                 && str_contains((string)($message[0] ?? ''), 'Invalid criteria value in config index')
                 && str_contains((string)($message[0] ?? ''), '"handle":"' . $handle . '"')
                 && str_contains((string)($message[0] ?? ''), '"type":"string"');

@@ -653,8 +653,8 @@ final class AutoTransformerNativeFieldTest extends TestCase
         $data = (new AutoTransformer())->transform($element);
         $warnings = array_values(array_filter(
             array_slice($logger->messages, $before),
-            static fn(array $message): bool => ($message[1] ?? null) === Logger::LEVEL_WARNING
-                && ($message[2] ?? null) === 'search-manager',
+            static fn(array $message): bool => $message[1] === Logger::LEVEL_WARNING
+                && $message[2] === 'search-manager',
         ));
 
         return [$data, $warnings];
