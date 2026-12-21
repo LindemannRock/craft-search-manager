@@ -150,10 +150,10 @@
             {% if hasNavigation %}<hr style="margin: 24px 0; border: none; border-top: 1px solid #e5e7eb;">{% endif %}
 
             <div style="margin-bottom: 24px;">
-                <h3 style="margin-bottom: 8px;">{{ "Index Management"|t('search-manager') }}</h3>
-                <p class="light" style="margin-bottom: 16px;">{{ "Rebuild indices or clear storage data."|t('search-manager') }}</p>
+                <h3 style="margin-bottom: 8px;">{{ "Rebuild Indices"|t('search-manager') }}</h3>
+                <p class="light" style="margin-bottom: 16px;">{{ "Rebuild all enabled search indices."|t('search-manager') }}</p>
 
-                <form method="post" accept-charset="UTF-8" style="display: inline; margin-bottom: 20px;">
+                <form method="post" accept-charset="UTF-8">
                     {{ csrfInput() }}
                     {{ actionInput('search-manager/utilities/rebuild-all-indices') }}
                     {{ redirectInput('utilities/clear-search-cache') }}
@@ -161,9 +161,14 @@
                         {{ "Rebuild All Indices"|t('search-manager') }}
                     </button>
                 </form>
+            </div>
 
-                <div id="storage-clear-section"{% if storageOptions is empty %} class="hidden"{% endif %}>
-                    <p class="light" style="margin-bottom: 12px;">{{ "Clear ALL index data from a storage type. This removes data from every index using that storage — including orphaned data from indices that no longer exist. Use this when switching backends or troubleshooting."|t('search-manager') }}</p>
+            <div id="storage-clear-section"{% if storageOptions is empty %} class="hidden"{% endif %}>
+                <hr style="margin: 24px 0; border: none; border-top: 1px solid #e5e7eb;">
+
+                <div style="margin-bottom: 24px;">
+                    <h3 style="margin-bottom: 8px;">{{ "Clear Storage"|t('search-manager') }}</h3>
+                    <p class="light" style="margin-bottom: 16px;">{{ "Remove all search index data from the selected storage type, including data left behind by deleted indices."|t('search-manager') }}</p>
 
                     {% if storageOptions is not empty %}
                     <div id="storage-clear-controls" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
@@ -185,7 +190,7 @@
                     <p id="clear-storage-status" class="light hidden" aria-live="polite" style="margin-top: 12px;"></p>
 
                     {% include 'lindemannrock-base/_components/info-box' with {
-                        message: 'This will delete all search index data stored in the selected storage type across all indices. You\'ll need to rebuild affected indices afterwards.'|t('search-manager'),
+                        message: 'Affected indices must be rebuilt after clearing storage.'|t('search-manager'),
                         type: 'warning',
                         bg: 'white'
                     } %}

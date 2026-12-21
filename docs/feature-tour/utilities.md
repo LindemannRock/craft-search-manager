@@ -24,15 +24,15 @@ The top of the page shows three status cards:
 
 ## Index management
 
-### Rebuild All Indices
+### Rebuild Indices
 
-Queues enabled indices that are structurally valid for a targeted rebuild. Disabled indices, unresolved config definitions, and resolvable definitions with config, dependency, or backend-identity errors are skipped with recovery reasons; warning-only indices remain eligible. If no index qualifies, Search Manager reports that before queueing.
+Select **Rebuild All Indices** to queue enabled indices that are structurally valid for a targeted rebuild. Disabled indices, unresolved config definitions, and resolvable definitions with config, dependency, or backend-identity errors are skipped with recovery reasons; warning-only indices remain eligible. If no index qualifies, Search Manager reports that before queueing.
 
 The queued job checks each participant again before clearing its backend. A participant that became ineligible is skipped without mutation, while valid siblings continue. Structural omissions produce a successful completion with warnings. An actual runtime failure from an eligible participant makes the aggregate fail after the remaining eligible siblings have been attempted. This runs via Craft's queue, so it won't block the CP.
 
 ### Clear storage by type
 
-Clear ALL search index data from a specific local storage type. The dropdown only shows a storage type when Search Manager can safely reach it and either an effective configured backend uses it or clearable data remains there.
+Under **Clear Storage**, choose a local storage type and select **Clear Storage** to remove all search index data there, including data left behind by deleted indices. The dropdown only shows a storage type when Search Manager can safely reach it and either an effective configured backend uses it or clearable data remains there.
 
 | Storage Type | What It Clears |
 |---|---|
