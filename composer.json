@@ -75,6 +75,7 @@
             "@ci",
             "@test"
         ],
+        "quality-gate:local": "@quality-gate",
         "quality-gate": [
             "Composer\\Config::disableProcessTimeout",
             "node scripts/quality-gate.mjs"
