@@ -154,6 +154,7 @@ DDEV_HANDLE="$(printf '%s' "$SAFE_HANDLE" | cut -c1-40)"
 DDEV_PROJECT_TOKEN="$(printf '%s' "$PROJECT_TOKEN" | tr '[:upper:]' '[:lower:]')"
 DDEV_PROJECT_NAME="compat-${DDEV_HANDLE}-${DDEV_PROJECT_TOKEN}"
 DDEV_OWNED=false
+RUNTIME_PHASE=""
 
 cleanup_owned_resources() {
   primary_status=$?
@@ -164,6 +165,10 @@ cleanup_owned_resources() {
   if [[ "$DDEV_OWNED" == true ]]; then
     (
       cd "$PROJECT_DIR" 2>/dev/null || exit 1
+      if [[ -n "$RUNTIME_PHASE" && "$primary_status" -ne 0 ]]; then
+        # Retain diagnostics from failing commands without replacing their status.
+        ddev exec php config/app.console.php "$RUNTIME_PHASE" || true
+      fi
       ddev delete -Oy "$DDEV_PROJECT_NAME"
     )
     ddev_status=$?
@@ -284,6 +289,89 @@ echo "Starting DDEV fresh-install smoke test"
 # Composer export rules can omit tooling and tests from the mirrored install.
 mkdir -p "$COMPAT_DIR"
 SOURCE_DIGEST="$(php "$SCRIPT_DIR/check-php-diagnostics.php" --snapshot "$PROJECT_DIR/$COMPAT_DIR/source")"
+# Observe masked deprecations in disposable Craft console processes only.
+# Yii checks error_reporting() inside handleError, after this observer runs.
+mkdir -p config
+if [[ -e config/app.console.php || -L config/app.console.php ]]; then
+  echo "Refusing to overwrite the scaffold's console configuration." >&2
+  exit 1
+fi
+printf '%s' "$PACKAGE_NAME" > "$COMPAT_DIR/package-name"
+cat > config/app.console.php <<'PHP_OBSERVER'
+<?php
+declare(strict_types=1);
+
+$root = dirname(__DIR__);
+$ledger = $root . '/.craft-compat/runtime.jsonl';
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
+    $phase = $argv[1] ?? "unknown";
+    $counts = ['active' => 0, 'package' => 0, 'vendor' => 0, 'other' => 0];
+    if (!is_file($ledger)) {
+        if ($phase === 'additional') {
+            echo "Additional command had no observed Craft console process.\n";
+            exit(0);
+        }
+        fwrite(STDERR, "No runtime evidence for $phase.\n");
+        exit(1);
+    }
+    foreach (file($ledger, FILE_IGNORE_NEW_LINES) ?: [] as $row) {
+        $event = json_decode($row, true, flags: JSON_THROW_ON_ERROR);
+        $scope = $event['scope'];
+        if (!isset($counts[$scope])) {
+            throw new RuntimeException('Unknown runtime diagnostic scope');
+        }
+        ++$counts[$scope];
+        if ($scope !== 'active') {
+            fwrite(STDERR, "Runtime deprecation ($phase) $row\n");
+        }
+    }
+    echo "Runtime diagnostics PHP ", PHP_VERSION, " $phase ", json_encode($counts), "\n";
+    if ($counts['active'] === 0 || $counts['package'] || $counts['other']) {
+        fwrite(STDERR, "Missing Craft observer or non-vendor deprecation during $phase.\n");
+        exit(1);
+    }
+    if (!unlink($ledger)) {
+        exit(1);
+    }
+    exit(0);
+}
+
+final class CompatibilityConsoleErrorHandler extends \craft\console\ErrorHandler
+{
+    private function record(array $event): void
+    {
+        $line = json_encode($event, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES) . "\n";
+        $ledger = dirname(__DIR__) . '/.craft-compat/runtime.jsonl';
+        if (file_put_contents($ledger, $line, FILE_APPEND | LOCK_EX) !== strlen($line)) {
+            fwrite(STDERR, "Cannot record runtime diagnostics.\n");
+            exit(1);
+        }
+    }
+
+    public function register(): void
+    {
+        parent::register();
+        $this->record(['scope' => 'active']);
+    }
+
+    public function handleError($code, $message, $file, $line)
+    {
+        if ($code === E_DEPRECATED || $code === E_USER_DEPRECATED) {
+            $root = dirname(__DIR__);
+            $vendor = $root . '/vendor/';
+            $package = $vendor . file_get_contents($root . '/.craft-compat/package-name') . '/';
+            $path = realpath($file) ?: $file;
+            $scope = str_starts_with($path, $package) ? 'package' :
+                (str_starts_with($path, $vendor) ? 'vendor' : 'other');
+            $this->record(['scope' => $scope, 'file' => $path, 'line' => $line, 'level' => $code]);
+        }
+        return parent::handleError($code, $message, $file, $line);
+    }
+}
+
+return ['components' => ['errorHandler' => ['class' => CompatibilityConsoleErrorHandler::class]]];
+PHP_OBSERVER
+
 DDEV_OWNED=true
 ddev config --project-name="$DDEV_PROJECT_NAME" --project-type=craftcms --docroot=web --php-version="$PHP_VERSION" --database=mysql:8.0 --auto >/dev/null
 ddev start
@@ -303,6 +391,7 @@ if [[ "$diagnostic_status" -ne 0 ]]; then
   exit "$diagnostic_status"
 fi
 
+RUNTIME_PHASE=install
 ddev craft install \
   --interactive=0 \
   --username=admin \
@@ -335,6 +424,9 @@ else
   echo "Yii module candidate resolved; its mandatory package smoke must prove module registration."
 fi
 
+RUNTIME_PHASE=""
+ddev exec php config/app.console.php install
+
 SMOKE_SCRIPT=""
 if ddev exec test -f "$PROJECT_SMOKE_SCRIPT" >/dev/null 2>&1; then
   SMOKE_SCRIPT="$PROJECT_SMOKE_SCRIPT"
@@ -348,12 +440,19 @@ if [[ -z "$SMOKE_SCRIPT" ]]; then
   exit 1
 fi
 
+RUNTIME_PHASE=smoke
 echo "Running package smoke test: $SMOKE_SCRIPT"
 ddev exec env PLUGIN_NAME="$PACKAGE_NAME" PLUGIN_HANDLE="$PACKAGE_HANDLE" PLUGIN_TYPE="$PACKAGE_TYPE" bash "$SMOKE_SCRIPT"
 
+RUNTIME_PHASE=""
+ddev exec php config/app.console.php smoke
+
 if [[ -n "$SMOKE_COMMAND" ]]; then
   echo "Running additional one-off smoke command after package smoke"
+  RUNTIME_PHASE=additional
   ddev exec bash -lc "$SMOKE_COMMAND"
+  RUNTIME_PHASE=""
+  ddev exec php config/app.console.php additional
 fi
 
 echo "Fresh-install compatibility check passed for PHP $PHP_VERSION and $CRAFT_CONSTRAINT."
