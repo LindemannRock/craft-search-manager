@@ -33,6 +33,11 @@ const phpConstituents = [
         workspace: ['ddev', ['exec', 'cd plugins/search-manager && bash scripts/composer-audit']],
     },
     {
+        id: 'widget-javascript',
+        family: 'widget-javascript',
+        standalone: ['npm', ['test']],
+    },
+    {
         id: 'php-quality',
         family: 'php-static-style',
         standalone: ['composer', ['ci']],
@@ -65,11 +70,6 @@ const localConstituents = [
         id: 'analytics-javascript',
         family: 'analytics-javascript',
         standalone: ['npm', ['run', 'test:analytics']],
-    },
-    {
-        id: 'widget-javascript',
-        family: 'widget-javascript',
-        standalone: ['npm', ['test']],
     },
     {
         id: 'static-accessibility',
