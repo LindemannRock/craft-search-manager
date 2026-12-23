@@ -281,6 +281,9 @@ if ! command -v ddev >/dev/null 2>&1; then
 fi
 
 echo "Starting DDEV fresh-install smoke test"
+# Composer export rules can omit tooling and tests from the mirrored install.
+mkdir -p "$COMPAT_DIR"
+SOURCE_DIGEST="$(php "$SCRIPT_DIR/check-php-diagnostics.php" --snapshot "$PROJECT_DIR/$COMPAT_DIR/source")"
 DDEV_OWNED=true
 ddev config --project-name="$DDEV_PROJECT_NAME" --project-type=craftcms --docroot=web --php-version="$PHP_VERSION" --database=mysql:8.0 --auto >/dev/null
 ddev start
@@ -290,6 +293,14 @@ echo "Actual DDEV PHP: $(ddev exec php -r 'echo PHP_VERSION;')"
 if [[ "$ACTUAL_PHP_ROW" != "$PHP_VERSION" ]]; then
   echo "DDEV PHP row mismatch: requested $PHP_VERSION, got $ACTUAL_PHP_ROW" >&2
   exit 1
+fi
+
+echo "DDEV compiler diagnostics: php $COMPAT_DIR/source/scripts/check-php-diagnostics.php --expect $SOURCE_DIGEST"
+diagnostic_status=0
+ddev exec php "$COMPAT_DIR/source/scripts/check-php-diagnostics.php" --expect "$SOURCE_DIGEST" || diagnostic_status=$?
+echo "Compiler diagnostics exit: $diagnostic_status"
+if [[ "$diagnostic_status" -ne 0 ]]; then
+  exit "$diagnostic_status"
 fi
 
 ddev craft install \

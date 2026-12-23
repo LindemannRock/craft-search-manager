@@ -76,6 +76,7 @@
             "@test"
         ],
         "quality-gate:local": "@quality-gate",
+        "check-php-diagnostics": "@php scripts/check-php-diagnostics.php",
         "quality-gate": [
             "Composer\\Config::disableProcessTimeout",
             "node scripts/quality-gate.mjs"
