@@ -4,6 +4,10 @@ When search isn't behaving the way you expect — no results, the wrong results,
 
 Before changing templates or client code, reproduce the same index and query in [Testing tools](testing-tools.md). **Search Manager → Settings → Test** shows the backend, cache state, snippets, promotions, query rules, and debug metadata, which helps separate indexing problems from frontend integration problems.
 
+## Why does Excel show a different search term?
+
+Older exports could turn a query like `1E5` into `100000`. Check Recent Searches for the original query. Update the plugin and its LindemannRock Base dependency together, then download a fresh Excel file. Older workbooks cannot recover the original text. If Excel export rejects a value it cannot preserve, use JSON if enabled.
+
 ## Why are some labels still in English after I select Bokmål?
 
 Check that your account **Language** is Norwegian Bokmål. Changing the formatting locale alone leaves the interface language unchanged. If you use custom translations, check the [Bokmål override path](translations.md) for this plugin. Shared controls use `translations/nb/lindemannrock-base.php`.

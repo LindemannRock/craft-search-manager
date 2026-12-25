@@ -473,6 +473,7 @@ class AnalyticsController extends Controller
                 [
                     'title' => Craft::t('search-manager', 'Recent Searches'),
                     'key' => 'recentSearches',
+                    'options' => ['literalStrings' => true],
                     'filename' => "recent-searches-{$suffix}.csv",
                     'headers' => $recentHeaders,
                     'rows' => $recentRows,
@@ -480,6 +481,7 @@ class AnalyticsController extends Controller
                 [
                     'title' => Craft::t('search-manager', 'Trending'),
                     'key' => 'trending',
+                    'options' => ['literalStrings' => true],
                     'filename' => "trending-{$suffix}.csv",
                     'headers' => $trendingHeaders,
                     'rows' => $trendingRows,
@@ -487,6 +489,7 @@ class AnalyticsController extends Controller
                 [
                     'title' => Craft::t('search-manager', 'Query Rules'),
                     'key' => 'queryRules',
+                    'options' => ['literalStrings' => true],
                     'filename' => "query-rules-{$suffix}.csv",
                     'headers' => $ruleHeaders,
                     'rows' => $ruleRows,
@@ -494,6 +497,7 @@ class AnalyticsController extends Controller
                 [
                     'title' => Craft::t('search-manager', 'Promotions'),
                     'key' => 'promotions',
+                    'options' => ['literalStrings' => true],
                     'filename' => "promotions-{$suffix}.csv",
                     'headers' => $promoHeaders,
                     'rows' => $promoRows,
@@ -501,6 +505,7 @@ class AnalyticsController extends Controller
                 [
                     'title' => Craft::t('search-manager', 'Performance'),
                     'key' => 'performance',
+                    'options' => ['literalStrings' => true],
                     'filename' => "performance-{$suffix}.csv",
                     'headers' => $performanceHeaders,
                     'rows' => $performanceRows,
@@ -508,6 +513,7 @@ class AnalyticsController extends Controller
                 [
                     'title' => Craft::t('search-manager', 'Traffic & Devices'),
                     'key' => 'trafficDevices',
+                    'options' => ['literalStrings' => true],
                     'filename' => "traffic-devices-{$suffix}.csv",
                     'headers' => $trafficHeaders,
                     'rows' => $trafficRows,
@@ -515,6 +521,7 @@ class AnalyticsController extends Controller
                 [
                     'title' => Craft::t('search-manager', 'Geographic'),
                     'key' => 'geographic',
+                    'options' => ['literalStrings' => true],
                     'filename' => "geographic-{$suffix}.csv",
                     'headers' => $geoHeaders,
                     'rows' => $geoRows,
@@ -522,6 +529,7 @@ class AnalyticsController extends Controller
                 [
                     'title' => Craft::t('search-manager', 'Content Gaps: Clusters'),
                     'key' => 'contentGapsClusters',
+                    'options' => ['literalStrings' => true],
                     'filename' => "content-gaps-clusters-{$suffix}.csv",
                     'headers' => $clusterHeaders,
                     'rows' => $clusterRows,
@@ -529,6 +537,7 @@ class AnalyticsController extends Controller
                 [
                     'title' => Craft::t('search-manager', 'Content Gaps: Recent'),
                     'key' => 'contentGapsRecent',
+                    'options' => ['literalStrings' => true],
                     'filename' => "content-gaps-recent-{$suffix}.csv",
                     'headers' => $recentGapsHeaders,
                     'rows' => $recentGapsRows,
@@ -971,7 +980,7 @@ class AnalyticsController extends Controller
         $extension = ExportHelper::extensionForFormat($format);
         $filename = ExportHelper::filename($settings, ['query-rule', $ruleName, $dateRangeLabel], $extension);
 
-        return ExportHelper::dispatchTable($data, $headers, $format, $filename);
+        return ExportHelper::dispatchTable($data, $headers, $format, $filename, excelOptions: ['literalStrings' => true]);
     }
 
     /**
@@ -1044,7 +1053,7 @@ class AnalyticsController extends Controller
         $extension = ExportHelper::extensionForFormat($format);
         $filename = ExportHelper::filename($settings, ['promotion', $promotionTitle, $dateRangeLabel], $extension);
 
-        return ExportHelper::dispatchTable($data, $headers, $format, $filename);
+        return ExportHelper::dispatchTable($data, $headers, $format, $filename, excelOptions: ['literalStrings' => true]);
     }
 
     /**
@@ -1224,7 +1233,7 @@ class AnalyticsController extends Controller
 
         $headers = array_keys($data[0]);
 
-        return ExportHelper::dispatchTable($data, $headers, $format, $filename);
+        return ExportHelper::dispatchTable($data, $headers, $format, $filename, excelOptions: ['literalStrings' => true]);
     }
 
     /**
@@ -1332,7 +1341,7 @@ class AnalyticsController extends Controller
             ? ExportHelper::filename($settings, ['content-gaps-clusters', $sitePart, $dateRangeLabel], $extension)
             : ExportHelper::filename($settings, ['content-gaps-recent', $sitePart, $dateRangeLabel], $extension);
 
-        return ExportHelper::dispatchTable($data, $headers, $format, $filename);
+        return ExportHelper::dispatchTable($data, $headers, $format, $filename, excelOptions: ['literalStrings' => true]);
     }
 
     /**

@@ -206,6 +206,8 @@ The **API Key Usage** table on the Overview tab groups keyed searches by key, wi
 
 Analytics can be exported as CSV, JSON, or Excel from the Export button in the page toolbar — one export bundles every section (Recent Searches, Trending, Query Rules, Promotions, Performance, Traffic & Devices, Geographic, and Content Gaps). CSV and Excel use translated headings that follow the Recent Searches order (Hits, Rules, Synonyms, Redirect, Promotions, and — when keyed traffic exists — API Key and API Key Type). JSON retains its stable machine-oriented field names and value types.
 
+The Excel workbook has separate sheets for clustered and recent content gaps. Queries, rule names, titles, API key prefixes and versions stay as text on every sheet and in individual downloads. You can sum hits and average execution times directly.
+
 > [!NOTE]
 > In Standard, the Analytics workspace is unavailable and new analytics tracking is disabled. Export and permanent purge of retained analytics data remain available under **Search Manager > Utilities > Analytics Data Management**.
 
