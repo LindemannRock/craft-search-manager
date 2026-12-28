@@ -37,8 +37,8 @@
     "require": {
         "php": "^8.2",
         "craftcms/cms": "^5.12.7",
-        "lindemannrock/craft-logging-library": "^5.21.3",
-        "lindemannrock/craft-plugin-base": "^5.43.0",
+        "lindemannrock/craft-logging-library": "^5.21.4",
+        "lindemannrock/craft-plugin-base": "^5.44.0",
         "algolia/algoliasearch-client-php": "^4.0",
         "meilisearch/meilisearch-php": "^1.0",
         "typesense/typesense-php": "^4.0"
