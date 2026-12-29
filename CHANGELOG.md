@@ -1,5 +1,23 @@
 # Changelog
 
+## [5.58.0](https://github.com/LindemannRock/craft-search-manager/compare/v5.57.1...v5.58.0) (2026-12-29)
+
+
+### Added
+
+* **templates:** support embedding search examples in Twig layouts ([06874d2](https://github.com/LindemannRock/craft-search-manager/commit/06874d2fae56d6144dcbaa2e1c62cdd3c437a8d5))
+
+
+### Fixed
+
+* **analytics:** preserve search queries and labels in Excel exports ([6f6caa6](https://github.com/LindemannRock/craft-search-manager/commit/6f6caa6c736e48fc360847eefec3cd5dcecf549c))
+* **cp:** display Norwegian Bokmål for Craft accounts ([a6fef54](https://github.com/LindemannRock/craft-search-manager/commit/a6fef54e7d5a4eb0893c807e66ec4019ce61fdb1))
+* **cp:** preserve header action order on narrow screens ([93cad6c](https://github.com/LindemannRock/craft-search-manager/commit/93cad6cb6b3b63cb1d4950ddde1f1f373b6e2630))
+* **cp:** prevent overlapping footers in promotion and query rule selectors ([04544eb](https://github.com/LindemannRock/craft-search-manager/commit/04544ebbf40812fb5c96310b0266169f6d70db6c))
+* **deps:** require Base 5.44.0 and Logging Library 5.21.4 ([357d94a](https://github.com/LindemannRock/craft-search-manager/commit/357d94a4ca128be06f7e1da0f411e226b5c05376))
+* **deps:** require Craft 5.12.7 ([32b76a7](https://github.com/LindemannRock/craft-search-manager/commit/32b76a77bfa96f4fd1bc47849d7bc4a7401ca968))
+* **utilities:** separate index rebuild and storage cleanup actions ([e69d775](https://github.com/LindemannRock/craft-search-manager/commit/e69d7758e68f686786110cfd547d119232543a07))
+
 ## [5.57.1](https://github.com/LindemannRock/craft-search-manager/compare/v5.57.0...v5.57.1) - 2026-12-11
 
 
